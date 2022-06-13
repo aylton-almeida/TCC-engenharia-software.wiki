@@ -1,2 +1,1 @@
-- Documento de Visão
-- Documentação do Projeto
+Bernardino de Almeida Junior, A., Pires Xavier Júnior, J. L., Professor, & Ponciano dos Santos, L., Professor. (2022). Sistema de Gerência de Entregas por Oferta (Version 1.0.0) [Computer software]. https://github.com/ICEI-PUC-Minas-PPLES-TI/plf-es-2021-2-tcci-5308100-dev-aylton-almeida
