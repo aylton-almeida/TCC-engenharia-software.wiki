@@ -1,3 +1,2 @@
-> Documento de Visão
-
-> Documentação do Projeto
+- Documento de Visão
+- Documentação do Projeto
