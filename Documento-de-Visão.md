@@ -48,3 +48,82 @@ Dentro do contexto deste projeto, espera-se que o sistema seja capaz de definir 
 | **Nome** | Guilherme Alvarenga |
 |  **Qualificação** |  CTO |
 |  **Responsabilidade** |  Fornecerá requisitos necessários para o desenvolvimento do projeto da perspectiva técnica. |
+
+|  |  |
+| ------------------- | ------------------- |
+| **Nome** | Enzo Mendes |
+|  **Qualificação** |  _Head of Operations_ |
+|  **Responsabilidade** |  Fornecerá requisitos necessários para o desenvolvimento do projeto da perspectiva da equipe de operações. |
+
+|  |  |
+| ------------------- | ------------------- |
+| **Nome** | Sérgio |
+|  **Qualificação** | Fornecedor |
+|  **Responsabilidade** |  Utilizará a aplicação para receber novas demandas de entrega, designá-las a um entregador e acompanhar sua realização. |
+
+|  |  |
+| ------------------- | ------------------- |
+| **Nome** | Nelson |
+|  **Qualificação** | Entregador |
+|  **Responsabilidade** |  Utilizará a aplicação para fazer as entregas às quais foi designado. |
+
+### LEVANTAMENTO DE NECESSIDADES
+
+1. O fornecedor deve ser capaz de visualizar as entregas que devem ser realizadas. Dessa mesma forma, se faz necessário de que para cada conjunto de ofertas, o fornecedor seja capaz de atribuir entregadores por meio do compartilhamento de um código de acesso. Isso se faz necessário para que ele saiba quais entregas devem ser realizadas e para que ele seja capaz de enviar aos entregadores os pedidos que eles devem realizar sem a necessidade do entregador se cadastrar na plataforma.
+2. A aplicação deve ser capaz de gerar uma rota de entrega otimizada dentro de um período específico para os pedidos de um dado conjunto de compras. Isso deve ocorrer para que o entregador consiga realizar a entrega de todos os pedidos dentro da janela de tempo informada aos clientes no ato da compra.
+3. O sistema deve permitir ao entregador acessar à entrega a que ele foi atribuído, assim como seguir a rota de entrega e ver o detalhamento dos pedidos que devem ser entregues em cada endereço. Isso se faz necessário para que ele consiga realizar dada entrega.
+4. Há a necessidade de permitir ao entregador registrar entregas realizadas, assim como registrar possíveis problemas ocorridos em uma entrega, como uma pessoa que não estava em casa ou um produto que não estava disponível.
+5. Se faz necessário gerar um relatório de entregas diário para acompanhamento do time de operações. O relatório deve conter os seguintes dados para cada entrega feita no dia:  
+    a. Produto entregue;
+    b. Endereço entregue;  
+    c. Hora da entrega;  
+    d. Entregador responsável;
+
+### FUNCIONALIDADES DO PRODUTO
+| **Necessidade:** O fornecedor deve ser capaz de visualizar ofertas e atribuir entregadores | |
+| :-- | ------------------- |
+| **Funcionalidade** | **Categoria** |
+|  1. O fornecedor deve conseguir ver uma lista de entregas pendentes, com data prevista para serem realizadas. | Crítico |
+|  2. O fornecedor deverá conseguir gerar um código de compartilhamento de entrega para ser enviado ao entregador desejado. |  Crítico |
+
+| **Necessidade:** A aplicação deve gerar uma rota de entrega otimizada dentro de uma janela de tempo pré-acordada | |
+| :-- | --- |
+| **Funcionalidade**	| **Categoria** |
+| 1. O sistema deve gerar uma rota de entrega otimizada para a janela de tempo prevista com base em dados recebidos. |	Crítico |
+
+| **Necessidade:** O entregador deve conseguir acessar e visualizar detalhes da entrega a ser realizada | |
+| :-- | --- |
+| **Funcionalidade** | **Categoria** |
+| 1. O entregador deve conseguir acessar a rota de entrega com o código compartilhado pelo fornecedor. | Crítico |
+| 2. O entregador deve inserir o telefone de contato ao acessar a rota | Crítico |
+| 3. O entregador deve visualizar rota completa de entrega | Crítico |
+| 4. O entregador deve conseguir assinalar que iniciou a entrega dos pedidos. |	Crítico |
+| 5. O entregador deve ser capaz de visualizar o próximo destino de entrega | Crítico |
+| 6. O entregador deve ser capaz de visualizar os produtos e suas quantidades a serem entregues em cada endereço | Crítico |
+
+| **Necessidade:** O time de operações deve receber um relatório detalhando as entregas feitas no dia | |
+| :-- | -- |
+| **Funcionalidade** | **Categoria** |
+| 1. A equipe de operações deve receber um relatório de entregas diário | Crítico |
+| 2. O relatório deve conter os dados do produto entregue, endereço de destino, hora exata da entrega e entregador responsável | Crítico |
+
+### INTERLIGAÇÃO COM OUTROS SISTEMAS
+O sistema a ser desenvolvido deve se integrar com duas APIs do sistema já implementado na Trela. A primeira é a Ledger API, que é responsável por registrar quaisquer transações feitas, sendo o projeto responsável por enviar eventos de entrega realizada a ela. O segundo sistema com o qual o projeto deve ser integrado é com a Shipping API, essa que envia eventos de pedidos que devem ser entregues, contendo quais produtos, qual endereço e em que data eles devem ser entregues. Ambas as interfaces de comunicação com essas APIs funcionam por meio da utilização de filas de mensagens implementadas usando RabbitMQ (Software para implementação de sistemas de mensageria usando o protocolo AMQP). Por fim, se faz necessário utilizar o mesmo sistema de autenticação utilizado pela aplicação Web, esse sendo a Auth API, sistema que contém ambos os usuários cadastrados e suas permissões dentro da aplicação, como por exemplo a permissão de acesso à dados de um fornecedor.
+
+### RESTRIÇÕES
+A aplicação possui as seguintes restrições:
+* Ela deve estar disponível para Android e IOS;
+* Ela deve usar recursos da AWS para hospedagem;
+* Ela deve ser desenvolvida durante o período proposto de 1 ano, sendo 6 meses dedicados à análise e projeto e 6 meses voltado à implementação e implantação do sistema;
+* Ela deve se comunicar com a aplicação existente por meio do RabbitMQ;
+* Ela deve gerar rotas otimizadas de entrega com base em eventos recebidos;
+* As rotas geradas para entrega deverão possuir uma janela de tempo pré-definida para serem percorridas;
+* Ela deve armazenar o telefone do entregador que realizou a entrega.
+
+### DOCUMENTAÇÃO
+Como forma de documentação do sistema, se fazem necessários os seguintes documentos:
+* Todos os repositórios precisam possuir um arquivo README.md explicando como fazer a configuração do projeto para sua execução local;
+* Se faz necessário o desenvolvimento de um diagrama de sequência detalhando os eventos que devem ser recebidos pelo sistema e quais ele envia em resposta;
+* Também é necessário o desenvolvimento da documentação das rotas de consulta implementadas;
+* Por fim, é necessário o desenvolvimento de um diagrama de componentes para o sistema, detalhando quais são e como eles se comunicam.
+
